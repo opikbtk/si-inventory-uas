@@ -1,0 +1,47 @@
+# =====================================================================
+#  SI-INVENTORY - Konfigurasi Apache
+#  UAS Pemrograman Web 2 - Mohamad Taufik Wibowo (07TPLE004)
+# =====================================================================
+
+# Halaman utama aplikasi
+DirectoryIndex index.php index.html
+
+# Jangan tampilkan isi direktori
+Options -Indexes
+
+# Karakter default
+AddDefaultCharset UTF-8
+
+# ---------------------------------------------------------------
+# Lindungi folder yang tidak boleh diakses langsung dari browser
+# ---------------------------------------------------------------
+RedirectMatch 403 ^/config/.*$
+RedirectMatch 403 ^/includes/.*$
+RedirectMatch 403 ^/partials/.*$
+RedirectMatch 403 ^/database/.*$
+
+# ---------------------------------------------------------------
+# Blokir akses ke file konfigurasi & SQL
+# ---------------------------------------------------------------
+<FilesMatch "\.(sql|md|log|ini|local\.php)$">
+    Require all denied
+</FilesMatch>
+
+# ---------------------------------------------------------------
+# Header keamanan dasar
+# ---------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---------------------------------------------------------------
+# Cache aset statis
+# ---------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+</IfModule>

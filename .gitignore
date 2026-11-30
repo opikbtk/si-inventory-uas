@@ -1,0 +1,14 @@
+# Folder pengembangan & packaging lokal (tidak perlu di-upload ke GitHub)
+.dev/
+.devmysql/
+.package/
+
+# Override konfigurasi database lokal
+inventory-app/config/config.local.php
+
+# Arsip pengumpulan & file sementara
+*.zip
+~$*.docx
+*.log
+.DS_Store
+Thumbs.db
