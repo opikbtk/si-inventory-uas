@@ -19,6 +19,7 @@ Aplikasi web **Sistem Informasi Inventory (Persediaan Barang)** berbasis **PHP N
 | **Mata Kuliah** | Pemrograman Web 2 |
 | **Nama Aplikasi** | SI-INVENTORY — Sistem Informasi Inventory |
 | **Studi Kasus** | CV Berkah Jaya Mandiri |
+| **Live Demo (Hosting)** | **<https://opikbtk.my.id>** |
 | **Versi** | `1.0.0` |
 | **Dokumen Laporan** | [UAS_07TPLE004_231011400164_MOHAMAD-TAUFIK-WIBOWO.docx](UAS_07TPLE004_231011400164_MOHAMAD-TAUFIK-WIBOWO.docx) |
 
@@ -143,7 +144,9 @@ Terdapat **9 tabel** utama:
 
 ## Panduan Upload ke Hosting
 
-Untuk deploy ke shared hosting (misalnya InfinityFree atau cPanel):
+Aplikasi ini sudah di-deploy online di **<https://opikbtk.my.id>** (cPanel Shared Hosting + Cloudflare HTTPS).
+
+Untuk deploy ke shared hosting (seperti cPanel atau InfinityFree):
 1. Import [`inventory-app/database/inventory_db_hosting.sql`](inventory-app/database/inventory_db_hosting.sql) ke database hosting lewat phpMyAdmin.
 2. Upload seluruh isi folder `inventory-app/` ke `htdocs/` atau `public_html/`.
 3. Sesuaikan `$DB_CONFIG` pada `config/config.php` dengan kredensial database hosting.
